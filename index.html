@@ -181,7 +181,7 @@
   </header>
 
 <main>
-    <div class="status-bar" id="statusBar">등록된 책 총 116권</div>
+    <div class="status-bar" id="statusBar">등록된 자료 총 117편</div>
     <div class="book-grid" id="bookGrid"></div>
     <div class="empty-state" id="emptyState">검색 결과와 일치하는 도서가 없습니다.</div>
   </main>
@@ -191,6 +191,7 @@
       "디지털_전도지_v1.0.html",
       "복음 2000년_배포.html",
       "창조보전운동 2026_사진전 및 관련 핵심지식.html",
+      "하나님이 창조하신 창조 세계의 아름다운 모습들.html",
       "성경영어 1282.html",
       "이스라엘 성지순례_예수님의 생애.html",
       "지중해 성지순례_요르단 이집트 터키 그리스 이탈리아.html",
@@ -322,21 +323,32 @@
     const emptyState = document.getElementById('emptyState');
     const statusBar = document.getElementById('statusBar');
 
+    const customMeta = {
+      "하나님이 창조하신 창조 세계의 아름다운 모습들.html": {
+        banner: "창조세계 화보집",
+        badge: "🖼️ 화보·포스터 보기 (28장)",
+        keywords: "창조세계 아름다운모습 화보 포스터 28장 B2 배포용"
+      }
+    };
+
     rawFiles.forEach(file => {
       const displayTitle = cleanTitle(file);
+      const meta = customMeta[file];
+      const bannerText = meta ? meta.banner : "신앙적 책 읽기";
+      const badgeText = meta ? meta.badge : "🎧 오디오 본문 포함";
       const card = document.createElement('a');
       card.className = 'book-card';
       card.href = 'books/' + encodeURI(file);
       card.dataset.title = displayTitle.toLowerCase();
-      card.dataset.raw = file.toLowerCase();
+      card.dataset.raw = (file + (meta ? ' ' + meta.keywords : '')).toLowerCase();
 
       card.innerHTML = `
         <div class="cover-banner">
-          <span>신앙적 책 읽기</span>
+          <span>${bannerText}</span>
         </div>
         <div class="card-body">
           <h2 class="book-title">${displayTitle}</h2>
-          <span class="badge-audio">🎧 오디오 본문 포함</span>
+          <span class="badge-audio">${badgeText}</span>
         </div>
       `;
       grid.appendChild(card);
@@ -359,7 +371,7 @@
       });
 
       emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-      statusBar.textContent = query ? `검색 결과 ${visibleCount}권` : `등록된 책 총 ${allCards.length}권`;
+      statusBar.textContent = query ? `검색 결과 ${visibleCount}편` : `등록된 자료 총 ${allCards.length}편`;
     });
   </script>
 </body>
